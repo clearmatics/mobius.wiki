@@ -48,13 +48,13 @@ While SharedCoin splits payments into multiple denominations inside **the same**
 
 In order to measure the level of privacy provided by Möbius, we decided to lead our reasoning using an example.
 
-'''
+```
 Let's assume that:
 - Alice is the sender
 - Bob is the recipient
 - Alice wants to send Bob 1.23 ETH
 - We use 3 rings of size *N*, of respective denominations: 1ETH, 0.20ETH and 0.03ETH
-'''
+```
 
 If we continue the comparison with SharedCoin, Alice's payment would be split in *M* payments, all included in the same SharedCoin transaction.
 Thus, in the case where an attacker is able to infer that all these payments belong to Alice, he would be able to diminish the size of the anonymity set drastically.
@@ -66,9 +66,9 @@ However, in the case of Mobius **EACH RING ACTS AS AN ANONYMITY SET**. Thus, if 
 
 ### Security and privacy mechanisms
 
-The entire security and privacy levels of Möbius rely on 'unique ring signatures', 'stealth keys' and 'stealth addresses'.
+The entire security and privacy levels of Möbius rely on `unique ring signatures`, `stealth keys` and `stealth addresses`.
 - Unique ring signatures: Guarantee that the anonymity of the recipient is not revealed when a withdrawal is done to the Mixer. Plus, it prevents a malicious recipient from doing multiple withdrawals (cf: The notion of linkability introduced in linkable signatures)
-- Stealth keys: Enable the sender to protect the identity of the recipient by deriving a stealth public key from his master public key. This stealth key is used to constitute the ring. The 'stealthiness' property ensures that any stealth address are distributed at random (ie: Indistinguishably between stealth keys and randomly generated keys).
+- Stealth keys: Enable the sender to protect the identity of the recipient by deriving a stealth public key from his master public key. This stealth key is used to constitute the ring. The `stealthiness` property ensures that any stealth address are distributed at random (ie: Indistinguishably between stealth keys and randomly generated keys).
 - Stealth addresses: Ensure that the recipient's identity is not revealed when he tries to withdrawal his funds.
 
 ### Case study
@@ -86,8 +86,8 @@ An attacker is likely to be interested in answering:
 - *Question 1:* "Which recipient (of the recipients set) is Alice exchanging money with ? (Which recipient the link between sender is interacting with ?)"
 - *Question 2:* "What is the identity of the recipient Alice is interacting with ?"
 
-*Answering Question 1:* Requires to link the stealth public key of the recipient with the recipient's stealth address. Indeed, looking at the design of Möbius, the sender does a 'Deposit()' which results, among others, in the addition of the recipient's stealth public key to the ring. When the recipient tries to withdraw his funds, he should do it from a stealth address. Being able to answer this question implies that the attacker is able to differentiate between recipients. Nevertheless, the link between Alice and Bob is obfuscated by the 'stealthiness' property and also, by the fact that Bob and Alice never interact directly with each other. While, the Bitcoin uses UTXOs, which give an attacker the possibility to track coins, Möbius does not provide such a degree of liberty to any malicious users.
-Alice**S** funds are all added to the contract's balance (they are all mixed together, which makes coin tracking impossible), and Bob**S** stealth addresses get credited from the contract address. Thus funds get "randomly" attributed - see the 'msg.sender.transfer' instruction in the Mixer.
+*Answering Question 1:* Requires to link the stealth public key of the recipient with the recipient's stealth address. Indeed, looking at the design of Möbius, the sender does a 'Deposit()' which results, among others, in the addition of the recipient's stealth public key to the ring. When the recipient tries to withdraw his funds, he should do it from a stealth address. Being able to answer this question implies that the attacker is able to differentiate between recipients. Nevertheless, the link between Alice and Bob is obfuscated by the `stealthiness` property and also, by the fact that Bob and Alice never interact directly with each other. While, the Bitcoin uses UTXOs, which give an attacker the possibility to track coins, Möbius does not provide such a degree of liberty to any malicious users.
+Alice**S** funds are all added to the contract's balance (they are all mixed together, which makes coin tracking impossible), and Bob**S** stealth addresses get credited from the contract address. Thus funds get "randomly" attributed - see the `msg.sender.transfer` instruction in the Mixer.
 
 *Answering Question 2:* Requires that the attacker already identified recipient Alice is interacting with. In order to unveil the identity of the recipient, the attacker would need to link the stealth address of the recipient with the identity of the recipient. From a *pure THEORETICAL* point of view doing so is hard and requires solving known complex mathematical problems. In fact, in Ethereum, the addresses are the hashes of public keys. The "one-wayness" of hash functions makes it hard to find the pre-image, and thus the public key hashed. In addition, the attacker would need to find the private key used to derive the public key ('x' in 'xG'), but this is not feasible in less than a few million years of computation if the security parameters are well-chosen (this is the ECDLP). In short, theoretically, retrieving the identity of the recipient with the stealth address only is not possible nowadays (no one knows shortcuts to solve the DLP today).
 
@@ -140,7 +140,7 @@ The passive attacker, will see:
 
 [Put the picture]
 
-An attacker can still extract valuable information by observing the interactions with the system. In fact, it depends on how the "splitter" would be implemented, but it is likely that Alice's payment of 1.23ETH being split into 3 payments that would be deposited in their respective rings in a time interval of '[t, t+delta]' (let's say that the deposit of 1ETH is done at time 't', the deposit of 0.20ETH is done at time 't+d1', and the deposit of 0.003 is done at time 't+d2', with 'd1,d2 < delta'). Then, a timing analysis reveals that these three payments, coming from different addresses certainly, are likely to come from the same sender. Coupled with the link introduced by the funding of these addresses, the attacker is almost certain of the identity of the sender. Same applies when the recipient withdraw his funds (although he might defer his withdrawals of a significant time to prevent time correlation, but this makes the withdrawal longer and might affect the user-friendliness of thee system).
+An attacker can still extract valuable information by observing the interactions with the system. In fact, it depends on how the "splitter" would be implemented, but it is likely that Alice's payment of 1.23ETH being split into 3 payments that would be deposited in their respective rings in a time interval of `[t, t+delta]` (let's say that the deposit of 1ETH is done at time `t`, the deposit of 0.20ETH is done at time `t+d1`, and the deposit of 0.003 is done at time `t+d2`, with `d1,d2 < delta`). Then, a timing analysis reveals that these three payments, coming from different addresses certainly, are likely to come from the same sender. Coupled with the link introduced by the funding of these addresses, the attacker is almost certain of the identity of the sender. Same applies when the recipient withdraw his funds (although he might defer his withdrawals of a significant time to prevent time correlation, but this makes the withdrawal longer and might affect the user-friendliness of thee system).
 
 Note that the bigger the denomination two parties want to exchange, the more the transfer is split into smaller denominations and the easier the attack.
 
@@ -154,7 +154,7 @@ As mentioned [here](https://github.com/clearmatics/mobius/issues/12), 'Withdraw(
 In the case where an honest recipient wants to claim his funds, but does not specify enough 'gas' to his 'Withdraw()' call, the contract will run out of gas while trying to execute the withdrawal. This will result in a 'revert()', and the honest recipient will have to try to claim his funds again, but specifying a bigger amount of gas this time. However, an attacker observing the activity on Möbius would be able to see the reverted transaction, and thus would have the opportunity to replay the 'Withdraw()' before the honest user. In fact, the ring signature is given as a parameter of the 'Withdraw()' function, and the private key used by Möbius to produce signatures is **different** from the user's wallet private key. Thus, an active attacker could easily extract the ring signature form a reverted 'Withdraw()' call and replay it with a sufficient amount of gas.
 
 While the scenario described above implies that the honest user mistakenly set the gas of his function call, we thought about *potential* attack scenarios in which the active attacker would have more possibilities.
-Let's imagine that Oscar, an active attacker, observes the activity of the Mixer on the blockchain. Then, Oscar watches the different events emitted by the Mixer, as well as all incoming requests to the Mixer. Oscar receives a 'MixerReady' event when a ring is full. Thus, he knows that a ring of denomination X is full (The denomination can be inferred by looking at the 'Deposit()' call that is the closer in time with the event emission). Oscar can thus prepare his attack.
+Let's imagine that Oscar, an active attacker, observes the activity of the Mixer on the blockchain. Then, Oscar watches the different events emitted by the Mixer, as well as all incoming requests to the Mixer. Oscar receives a `MixerReady` event when a ring is full. Thus, he knows that a ring of denomination X is full (The denomination can be inferred by looking at the `Deposit()` call that is the closer in time with the event emission). Oscar can thus prepare his attack.
 
 ----------------------------------------------------
 
@@ -170,7 +170,7 @@ The entire part of 'state_of_rings_of_denomination_X_at_time_t' corresponds of t
 
 -----------------------------------------------------
 
-The message replay attack could be made even worse in the case where the 'RING_SIZE' is big. In fact, the current benchmark of Möbius reveals a linear relation between the 'RING_SIZE' and the gas consumption of a 'Withdraw()'. While, it takes around 750k gas to execute a 'Withdraw()' with a 'RING_SIZE' of 4, it can take up to 1.7million gas to do the same operation with a 'RING_SIZE' of 10. In the best case, a few withdrawals fit in one block (if the gas limit is big enough in the block). Nevertheless, this means that if all recipients claim their funds at (almost) the same time, only a few of them will be mined first, the others will be added to the transaction pool. At this moment, an attacker could use this behavior in order to extract the ring signature form a pending withdrawal and replay it with an enormous gas. Since rational miners want to increase their profits, they'll prioritize the malicious withdrawal. Thus, the malicious 'Withdraw()' call will overtake the honest call in the transaction pool and be executed before it, resulting in a theft of funds. The time blocks are mined depends on the consensus algorithm used in the system, but we can imagine that such a threat is realistic. In the worst case, the 'Withdraw()' gas consumption becomes too big to even fit in a block, and the system becomes unusable.
+The message replay attack could be made even worse in the case where the 'RING_SIZE' is big. In fact, the current benchmark of Möbius reveals a linear relation between the `RING_SIZE` and the gas consumption of a `Withdraw()`. While, it takes around 750k gas to execute a `Withdraw()` with a `RING_SIZE` of 4, it can take up to 1.7million gas to do the same operation with a `RING_SIZE` of 10. In the best case, a few withdrawals fit in one block (if the gas limit is big enough in the block). Nevertheless, this means that if all recipients claim their funds at (almost) the same time, only a few of them will be mined first, the others will be added to the transaction pool. At this moment, an attacker could use this behavior in order to extract the ring signature form a pending withdrawal and replay it with an enormous gas. Since rational miners want to increase their profits, they'll prioritize the malicious withdrawal. Thus, the malicious `Withdraw()` call will overtake the honest call in the transaction pool and be executed before it, resulting in a theft of funds. The time blocks are mined depends on the consensus algorithm used in the system, but we can imagine that such a threat is realistic. In the worst case, the `Withdraw()` gas consumption becomes too big to even fit in a block, and the system becomes unusable.
 
 ### Exploit of side channel leaks
 
@@ -198,8 +198,8 @@ After analyzing the vulnerabilities of Möbius, we list below a set of potential
 
 - Implement Confidential Transactions to hide the amount of transactions.
 - Deploy Möbius on top of anonymity networks such as Tor
-- Research on solutions to the stealth addresses funding.(Subtract the gas of the withdrawal for the funds being sent ? If yes, what happens in the funds transferred are lower than the gas necessarily to execute the 'Withdraw()' call ? ...)
-- Research on solutions to the events broadcasting. As it is implemented today, the Mixer emits events each time a Deposit/Withdraw is made. This can be used by an attacker to monitor the activity of the ring. Thus, even someone who is not involved in a payment in Möbius could simply declare a "watcher" and receive all events emitted by the Mixer. As it is the intrinsic nature of Blockchain to store all transactions (and thus events) in the public ledger, one question would be to know whether, we could find a way to hide to arguments of the 'MixerReady' event (the ring GUID and the ring message) to the parties that are not involved in the exchange. However, a myriad of problems seem to be raised by this potential solution. How would it be implemented ? (Is it even possible ?) How would this be a threat to privacy of the parties involved in the payment ? An attacker might be able to use another side channel source of information here, which would be the absence and presence of information. In such a case, if an attacker (lacking the ring GUID and ring message in his 'MixerReady' event were to know that someone received this pieces of data, then he would directly know that this "someone" is doing a payment in the ring !)
+- Research on solutions to the stealth addresses funding.(Subtract the gas of the withdrawal for the funds being sent ? If yes, what happens in the funds transferred are lower than the gas necessarily to execute the `Withdraw()` call ? ...)
+- Research on solutions to the events broadcasting. As it is implemented today, the Mixer emits events each time a Deposit/Withdraw is made. This can be used by an attacker to monitor the activity of the ring. Thus, even someone who is not involved in a payment in Möbius could simply declare a "watcher" and receive all events emitted by the Mixer. As it is the intrinsic nature of Blockchain to store all transactions (and thus events) in the public ledger, one question would be to know whether, we could find a way to hide to arguments of the `MixerReady` event (the ring GUID and the ring message) to the parties that are not involved in the exchange. However, a myriad of problems seem to be raised by this potential solution. How would it be implemented ? (Is it even possible ?) How would this be a threat to privacy of the parties involved in the payment ? An attacker might be able to use another side channel source of information here, which would be the absence and presence of information. In such a case, if an attacker (lacking the ring GUID and ring message in his 'MixerReady' event were to know that someone received this pieces of data, then he would directly know that this "someone" is doing a payment in the ring !)
 - Have multiple rounds of mixing/multiple layers of Mixers (of different sizes ?) in order to spread payments (randomly ?) among these internal rings. This would decrease drastically the probability of the attacker guessing the parties involved in a transfer.
 **Problem:** this solution adds more latency to the system (increases the time to process a transaction, and the gas cost).
 
@@ -213,13 +213,13 @@ While Möbius appears to be an elegant and lightweight solution to provide users
 Privacy on a blockchain is a very dynamic field of research today. Some companies designed models that distinguished themselves from the rest: Monero and ZCash.
 We follow these project with great interest, and are well aware of their advantages, but also their flaws. Indeed, despite the Byzantium hard fork on Ethereum, zk-SNARKs remain costly (a private transaction would cost between 1.5 and 2million gas), and many tools have to be built in order to be able to use them properly. Thus, Möbius has been implemented as a proof of concept in order to challenge the theoretical design and measure its performances. We are well aware of the flaws of the design and, we need to measure the potential overhead introduced by the improvements that need to be done.
 
-In short, We need to determine the relation 'R' in:
-'''
+In short, We need to determine the relation `R` in:
+```
 overhead(Mobius) + overhead(Tor) + overhead(CTs) + overhead(off-chain) R overhead(zk-SNARKS)
-'''
-where, 'CT' represent the implementation of the Confidential Transactions, and 'off-chain' corresponds to the off-chain computation required to generate the stealth addresses/keys and ring signature.
+```
+where, `CT` represent the implementation of the Confidential Transactions, and `off-chain` corresponds to the off-chain computation required to generate the stealth addresses/keys and ring signature.
 
-If 'R' turned out to be the relation '<', then it might be worth to try to improve the design of Möbius. Nonetheless, if we figure out that 'R' is '>' then, Möbius might not be a suitable solution, and we would need to focus our research on improving existing privacy solutions.
+If `R` turned out to be the relation `<`, then it might be worth to try to improve the design of Möbius. Nonetheless, if we figure out that `R` is `>` then, Möbius might not be a suitable solution, and we would need to focus our research on improving existing privacy solutions.
 
 ## Resources
 
