@@ -29,14 +29,14 @@ For benchmarking purposes, a specific, vanilla Mixer contract was deployed to me
 ##### Raw Deposit
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|10025±751|26873|
+|10025 ±751|26873 ±0|
 
 *Table 1.1: Average gas and time spent for a simple empty deposit function call with data*
 
 ##### Raw Withdraw
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|9903±540|24389|
+|9903 ±540|24389 ±0|
 
 *Table 1.2: Average gas and time spent for a simple empty withdraw function call with data*
 
@@ -53,19 +53,19 @@ This ring size would not be recommended for use due to the small size of the rin
 ##### Initial Deposit (Deposit 1)
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|9779|213186|
+|9779 ±773|213186 ±7532|
 
 *Table 2.1: Average gas and time spent for the initial deposit to ring of size 2*
 
 ##### Final Deposit (Deposit 2)
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|10213|147230|
+|10213 ±141|147230 ±36461|
 
 *Table 2.2: Average gas and time spent for the final deposit to ring of size 2*
 
 
-![ring2deposit](https://github.com/clearmatics/mobius/blob/master/.github/ring2dep.png "Ring Size 2 Deposits")
+![ring2deposit](https://github.com/clearmatics/mobius/blob/master/.github/ring2depbars.png "Ring Size 2 Deposits")
 *Graph 2.3: Average gas and time spent for deposits to ring of size 2*
 
 ### Withdraw
@@ -73,7 +73,7 @@ This ring size would not be recommended for use due to the small size of the rin
 
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|9799|435267|
+|9799 ±816|435267 ±96|
 
 *Table 2.4: Average gas and time spent for normal withdrawal from ring of size 2*
 
@@ -81,12 +81,12 @@ This ring size would not be recommended for use due to the small size of the rin
 
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|10018|290759|
+|10018 ±563|290759 ±64|
 
 *Table 2.5: Average gas and time spent for the final withdrawal from ring of size 2*
 
 
-![ring2withdraw](https://github.com/clearmatics/mobius/blob/master/.github/ring2with.png "Ring Size 2 Withdrawals")
+![ring2withdraw](https://github.com/clearmatics/mobius/blob/master/.github/ring2withbars.png "Ring Size 2 Withdrawals")
 *Graph 2.6: Average gas and time spent for withdrawals from ring of size 2*
 
 Ring Size 4
@@ -98,7 +98,7 @@ This ring size is our current default.
 ##### Initial Deposit (Deposit 1)
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|9949|213177|
+|9949 ±543|213177 ±7532|
 
 *Table 3.1: Average gas and time spent for the initial deposit to ring of size 4*
 
@@ -106,20 +106,20 @@ This ring size is our current default.
 
 |Deposit No.|Average Time Spent (ms)|Average Gas Usage|
 |-----------|-----------------------|-----------------|
-|2|9800|105028|
-|3|10125|105819|
+|2|9800 ±856|105028 ±32|
+|3|10125 ±572|105819 ±32|
 
 *Table 3.2: Average gas and time spent for normal deposits to ring of size 4*
 
 ##### Final Deposit (Deposit 4)
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|10066|160457|
+|10066 ±574|160457 ±14629|
 
 *Table 3.3: Average gas and time spent for the final deposit to ring of size 4*
 
 
-![ring4 deposit](https://github.com/clearmatics/mobius/blob/master/.github/ring4dep.png "Ring Size 4 Deposits")
+![ring4 deposit](https://github.com/clearmatics/mobius/blob/master/.github/ring4depbars.png "Ring Size 4 Deposits")
 *Graph 3.4: Average gas and time spent for deposits to ring of size 4*
 
 ### Withdraw
@@ -127,9 +127,9 @@ This ring size is our current default.
 
 |Withdrawal No.|Average Time Spent (ms)|Average Gas Usage|
 |-----------|-----------------------|-----------------|
-|1|9734|787561|
-|2|9951|773312|
-|3|9888|774018|
+|1|9734 ±580|787561 ±96|
+|2|9951 ±120|773312 ±128|
+|3|9888 ±740|774018 ±96|
 
 *Table 3.5: Average gas and time spent for normal withdrawals from ring of size 4*
 
@@ -137,12 +137,12 @@ This ring size is our current default.
 
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|10070|566486|
+|10070 ±736|566486 ±96|
 
 *Table 3.6: Average gas and time spent for the final withdrawal from ring of size 4*
 
 
-![ring 4 withdraw](https://github.com/clearmatics/mobius/blob/master/.github/ring4with.png "Ring Size 4 Withdrawals")
+![ring 4 withdraw](https://github.com/clearmatics/mobius/blob/master/.github/ring4withbars.png "Ring Size 4 Withdrawals")
 *Graph 3.7: Average gas and time spent for withdrawals from ring of size 4*
 
 Ring Size 8
@@ -152,7 +152,7 @@ Ring Size 8
 ##### Initial Deposit (Deposit 1)
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|9815|213190|
+|9815 ±599|213190 ±7532|
 
 *Table 4.1: Average gas and time spent for the initial deposit to ring of size 8*
 
@@ -160,24 +160,24 @@ Ring Size 8
 
 |Deposit No.|Average Time Spent (ms)|Average Gas Usage|
 |-----------|-----------------------|-----------------|
-|2|9906|105028|
-|3|9914|105812|
-|4|10018|106609|
-|5|10457|107380|
-|6|9948|108152|
-|7|10067|108961|
+|2|9906 ±558|105028 ±32|
+|3|9914 ±419|105812 ±32|
+|4|10018 ±587|106609 ±32|
+|5|10457 ±560|107380 ±32|
+|6|9948 ±69|108184 ±0|
+|7|10067 ±1081|108961 ±32|
 
 *Table 4.2: Average gas and time spent for normal deposits to ring of size 8*
 
 ##### Final Deposit (Deposit 8)
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|9830|166500|
+|9830 ±69|166500 ±14597|
 
 *Table 4.3: Average gas and time spent for the final deposit to ring of size 8*
 
 
-![ring 8 deposit](https://github.com/clearmatics/mobius/blob/master/.github/ring8dep.png "Ring Size 8 Deposits")
+![ring 8 deposit](https://github.com/clearmatics/mobius/blob/master/.github/ring8depbars.png "Ring Size 8 Deposits")
 *Graph 4.4: Average gas and time spent for deposits to ring of size 8*
 
 ### Withdraw
@@ -185,13 +185,13 @@ Ring Size 8
 
 |Withdrawal No.|Average Time Spent (ms)|Average Gas Usage|
 |-----------|-----------------------|-----------------|
-|1|8703|1492244|
-|2|9991|1478091|
-|3|9996|1478848|
-|4|9982|1479547|
-|5|10002|1480426|
-|6|9940|1481107|
-|7|10078|1481889|
+|1|8703 ±542|1492244 ±192|
+|2|9991 ±393|1478091 ±192|
+|3|9996 ±590|1478848 ±64|
+|4|9982 ±560|1479547 ±96|
+|5|10002 ±590|1480426 ±64|
+|6|9940 ±203|1481107 ±128|
+|7|10078 ±739|1481889 ±192|
 
 *Table 4.5: Average gas and time spent for normal withdrawals from ring of size 8*
 
@@ -199,12 +199,12 @@ Ring Size 8
 
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|9857|1118201|
+|9857 ±525|1118201 ±192|
 
 *Table 4.6: Average gas and time spent for the final withdrawal from ring of size 8*
 
 
-![ring 8 withdraw](https://github.com/clearmatics/mobius/blob/master/.github/ring8with.png "Ring Size 8 Withdrawals")
+![ring 8 withdraw](https://github.com/clearmatics/mobius/blob/master/.github/ring8withbars.png "Ring Size 8 Withdrawals")
 *Graph 4.7: Average gas and time spent for withdrawals from ring of size 8*
 
 
@@ -215,7 +215,7 @@ Ring Size 16
 ##### Initial Deposit (Deposit 1)
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|9776|213164|
+|9776 ±823|213164 ±7532|
 
 *Table 5.1: Average gas and time spent for the initial deposit to ring of size 16*
 
@@ -223,32 +223,32 @@ Ring Size 16
 
 |Deposit No.|Average Time Spent (ms)|Average Gas Usage|
 |-----------|-----------------------|-----------------|
-|2|10015|105035|
-|3|10152|105819|
-|4|10425|106597|
-|5|9618|107381|
-|6|9952|108158|
-|7|9922|108955|
-|8|9913|109746|
-|9|9961|110536|
-|10|10278|111282|
-|11|9856|112085|
-|12|10129|112882|
-|13|9884|113653|
-|14|10079|114456|
-|15|10076|115221|
+|2|10015 ±585|105035 ±64|
+|3|10152 ±593|105819 ±32|
+|4|10425 ±698|106597 ±32|
+|5|9618 ±742|107381 ±32|
+|6|9952 ±626|108158 ±64|
+|7|9922 ±612|108955 ±456|
+|8|9913 ±518|109746 ±32|
+|9|9961 ±230|110536 ±0|
+|10|10278 ±614|111282 ±32|
+|11|9856 ±789|112085 ±64|
+|12|10129 ±898|112882 ±32|
+|13|9884 ±462|113653 ±32|
+|14|10079 ±568|114456 ±392|
+|15|10076 ±512|115221 ±32|
 
 *Table 5.2: Average gas and time spent for normal deposits to ring of size 16*
 
 ##### Final Deposit (Deposit 16)
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|9866|165480|
+|9866 ±1116|165480 ±29258|
 
 *Table 5.3: Average gas and time spent for the final deposit to ring of size 16*
 
 
-![ring 16 deposit](https://github.com/clearmatics/mobius/blob/master/.github/ring16dep.png "Ring Size 16 Deposits")
+![ring 16 deposit](https://github.com/clearmatics/mobius/blob/master/.github/ring16depbars.png "Ring Size 16 Deposits")
 *Graph 5.4: Average gas and time spent for deposits to ring of size 16*
 
 ### Withdraw
@@ -256,33 +256,33 @@ Ring Size 16
 
 |Deposit No.|Average Time Spent (ms)|Average Gas Usage|
 |-----------|-----------------------|-----------------|
-|1|6627|2902219|
-|2|10055|2888034|
-|3|9906|2888733|
-|4|10031|2889548|
-|5|9959|2890440|
-|6|10234|2891184|
-|7|9003|2602739|
-|8|9970|2892698|
-|9|9972|2893430|
-|10|9978|2894238|
-|11|10032|2895002|
-|12|9978|2895740|
-|13|9935|2896465|
-|14|10057|2897293|
-|15|10125|2898031|
+|1|6627 ±2132|2902219 ±192|
+|2|10055 ±231|2888034 ±224|
+|3|9906 ±420|2888733 ±224|
+|4|10031 ±191|2889548 ±641|
+|5|9959 ±80|2890440 ±256|
+|6|10234 ±444|2891184 ±449|
+|7|9967 ±534|2891877 ±449|
+|8|9970 ±31|2892698 ±577|
+|9|9972 ±102|2893430 ±481|
+|10|9978 ±193|2894238 ±609|
+|11|10032 ±514|2895002 ±449|
+|12|9978 ±102|2895740 ±385|
+|13|9935 ±256|2896465 ±449|
+|14|10057 ±309|2897293 ±160|
+|15|10125 ±593|2898031 ±224|
 
 *Table 5.5: Average gas and time spent for normal withdrawals from ring of size 16*
 
 ##### Final Withdrawal (Withdrawal 16)
 |Average Time Spent (ms)|Average Gas Usage|
 |-------|------|
-|9987|2221980|
+|9987 ±158|2221980 ±256|
 
 *Table 5.6: Average gas and time spent for the final withdrawal from ring of size 16*
 
 
-![ring 16 withdraw](https://github.com/clearmatics/mobius/blob/master/.github/ring16with.png "Ring Size 16 Withdrawals")
+![ring 16 withdraw](https://github.com/clearmatics/mobius/blob/master/.github/ring16withbars.png "Ring Size 16 Withdrawals")
 *Graph 5.7: Average gas and time spent for withdrawals from ring of size 16*
 
 
